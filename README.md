@@ -35,7 +35,12 @@ Několik rozhodnutí, která stojí za zmínku:
 
 ## Dokumentace dat
 
-Ke skladu jsme v nástroji Dawiso vytvořili datový slovník a business glossary: popis tabulek a sloupců a definice obchodních pojmů a ukazatelů. Popisy tabulek a sloupců jsou zapsané i přímo v BigQuery, takže je najdete ve všech třech SQL skriptech (`friendly_name` a `description`).
+Ke skladu jsme v nástroji Dawiso vytvořili datový slovník a business glossary. Exporty jsou v repozitáři:
+
+- [Datový slovník](docs/data_dictionary.md) – 61 tabulek a 409 sloupců ve všech třech vrstvách s popisem.
+- [Business glossary](docs/business_glossary.md) – 39 ukazatelů z reportu: definice, výpočet, zdrojové sloupce, dimenze a DAX míra.
+
+Popisy tabulek a sloupců jsou zapsané i přímo v BigQuery, takže je najdete ve všech třech SQL skriptech (`friendly_name` a `description`).
 
 ## Technologie
 
