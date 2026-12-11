@@ -1,6 +1,6 @@
 # Datový sklad a manažerský report pro stavební firmu
 
-Týmový univerzitní projekt: z provozních dat fiktivní stavební firmy jsme v Google BigQuery postavili datový sklad ve třech vrstvách (bronze → silver → gold) a nad ním manažerský report v Power BI.
+Týmový univerzitní projekt: z provozních dat fiktivní stavební firmy jsme v Google BigQuery postavili datový sklad ve třech vrstvách (bronze → silver → gold) a nad ním manažerský report v Power BI. Projekt získal maximální hodnocení.
 
 ![Star schéma gold vrstvy](model/gold_star_schema.png)
 
@@ -12,7 +12,7 @@ Vedení firmy chtělo odpovědi na pět otázek. Každé odpovídá jedna strán
 2. **Mzdové náklady** – kde skutečné mzdy překračují plán, podle funkce, pobočky a zaměstnance?
 3. **Spokojenost zákazníků** – jak se vyvíjí NPS a odkud přicházejí kritici?
 4. **Kategorizace zákazníků** – odpovídá cenová kategorie a sleva skutečným tržbám zákazníka?
-5. **KYC** – je některý zákazník na sankčním seznamu EU a kolik nám dluží?
+5. **KYC** – je některý zákazník na sankčním seznamu EU a kolik nám dluží? Tuto část jsme přidali nad rámec zadání.
 
 Celý report je v [report/power_bi_report.pdf](report/power_bi_report.pdf).
 
@@ -31,11 +31,15 @@ Několik rozhodnutí, která stojí za zmínku:
 - **Dvě tabulky faktů.** `F_kontrakt` má jeden řádek na kontrakt (cena, faktura, úhrada, zpoždění, hodnocení NPS). `F_cashflow` spojuje příjmy a pět druhů výdajů (nájem, zdroje, mzdy, osobní výdaje, režie), plán i skutečnost, v jedné tabulce, takže plán a skutečnost lze porovnat jedním grafem.
 - **Výpadek dat.** Za měsíce 4/2024–1/2025 chybí faktury, úhrady i skutečné příjmy a výdaje. Kalendářní dimenze je označuje příznakem `je_vypadek_dat` a report je ze srovnání vyřazuje.
 - **Junk dimenze** `D_stav_uhrady` kombinuje „zaplaceno“ a „zaplaceno včas“ do jednoho klíče.
-- **KYC kontrola.** Zákazníci se porovnávají se sankčním seznamem EU v samostatné dimenzi `D_kyc_zakaznik`.
+- **KYC kontrola nad rámec zadání.** Do bronze vrstvy jsme doplnili sankční seznam EU a zákazníky s ním porovnáváme v samostatné dimenzi `D_kyc_zakaznik`. Report pak ukazuje, kteří zákazníci se shodují se seznamem a kolik nezaplacených faktur u nich zůstává.
+
+## Dokumentace dat
+
+Ke skladu jsme v nástroji Dawiso vytvořili datový slovník a business glossary: popis tabulek a sloupců a definice obchodních pojmů a ukazatelů. Popisy tabulek a sloupců jsou zapsané i přímo v BigQuery, takže je najdete ve všech třech SQL skriptech (`friendly_name` a `description`).
 
 ## Technologie
 
-Google BigQuery (SQL), Power BI, dbdiagram.
+Google BigQuery (SQL), Power BI, Dawiso, dbdiagram.
 
 ## Spuštění
 
